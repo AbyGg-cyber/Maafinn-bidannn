@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Aku Minta Maaf</title>
+<style>
+body{
+  margin:0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg,#f7f7f7,#e9f0ff);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:1.2s ease;
+}
+
+#p1{top:0}
+#p2,#p3,#p4,#p5{top:100%}
+
+.card{
+  width:85%;
+  max-width:480px;
+  background:white;
+  border-radius:22px;
+  padding:28px 24px;
+  box-shadow:0 12px 30px rgba(0,0,0,.15);
+  text-align:center;
+}
+
+.msg{
+  font-size:18px;
+  line-height:1.6;
+  margin:16px 0;
+  opacity:0;
+  animation:slideUp 1s ease forwards;
+}
+
+@keyframes slideUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.emoji{
+  font-size:30px;
+  margin:10px 0;
+  opacity:0;
+  animation:slideUp 1s ease forwards, float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+  100%{transform:translateY(0)}
+}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  background:#6b8cff;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  margin:10px;
+}
+button:hover{background:#4f6fe6}
+
+.choice{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.fade{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#000;
+  opacity:0;
+  pointer-events:none;
+  transition:2s ease;
+  z-index:99;
+}
+
+.note{
+  font-size:13px;
+  color:#666;
+  margin-top:8px;
+}
+</style>
+</head>
+<body>
+
+<div class="fade" id="fade"></div>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+  <div class="card">
+    <div class="msg" style="animation-delay:.2s">
+      Haii ifaaa…  
+      bidann minta waktunya sebentar ya 🤍
+    </div>
+    <div class="emoji" style="animation-delay:.6s">🌱</div>
+    <button onclick="next(1)">Lanjut</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <div class="card">
+    <div class="msg" style="animation-delay:.2s">
+      Aku sadar,  
+      ada sikap dan kata-kataku  
+      yang bikin kamu nggak nyaman.
+    </div>
+    <div class="emoji" style="animation-delay:.6s">♥️</div>
+    <div class="msg" style="animation-delay:1s">
+      Dan itu salahku.  
+      Sepenuhnya.
+    </div>
+    <button onclick="next(2)">Lanjut</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <div class="card">
+    <div class="msg" style="animation-delay:.2s">
+      Perasaan kamu valid.  
+      Kesel, capek, kecewa —  
+      itu wajar.
+    </div>
+    <div class="emoji" style="animation-delay:.7s">🌸</div>
+    <div class="msg" style="animation-delay:1.2s">
+      Aku nggak mau nyari pembenaran.  
+      Aku cuma mau tanggung jawab.
+    </div>
+    <button onclick="next(3)">Lanjut</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <div class="card">
+    <div class="msg" style="animation-delay:.2s">
+      Aku janji buat lebih:
+    </div>
+    <div class="msg" style="animation-delay:.6s">
+      • mikir sebelum ngomong  
+      • jujur & konsisten
+    </div>
+    <div class="emoji" style="animation-delay:1s">🌸 🤍 🌸</div>
+    <button onclick="next(4)">Lanjut</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+  <div class="card">
+    <div class="msg" style="opacity:1">
+      Aku minta maaf, dengan tulus.  
+      Keputusan ada di kamu 🤍
+    </div>
+
+    <div class="choice">
+      <button onclick="end('makasih')">Aku dengerin</button>
+      <button onclick="end('butuh waktu')">Aku butuh waktu</button>
+    </div>
+
+    <div class="note">
+      Apapun jawabannya, aku hargai.
+    </div>
+  </div>
+</div>
+
+<script>
+function next(n){
+  document.getElementById("p"+n).style.top="-100%";
+  document.getElementById("p"+(n+1)).style.top="0";
+}
+
+function end(type){
+  const fade=document.getElementById("fade");
+  fade.style.opacity=0.6;
+  setTimeout(()=>{
+    if(type==="makasih"){
+      alert("Makasih udah mau dengerin 🤍");
+    }else{
+      alert("Aku ngerti. Ambil waktu yang kamu butuhin 🤍");
+    }
+  },1500);
+}
+</script>
+
+</body>
+</html>
